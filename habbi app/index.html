@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habbi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.addEventListener('error', function(e) {
+      const errDiv = document.createElement('div');
+      errDiv.style.position = 'fixed';
+      errDiv.style.bottom = '0';
+      errDiv.style.left = '0';
+      errDiv.style.right = '0';
+      errDiv.style.background = '#ff4444';
+      errDiv.style.color = '#fff';
+      errDiv.style.padding = '20px';
+      errDiv.style.zIndex = '999999';
+      errDiv.style.fontFamily = 'monospace';
+      errDiv.style.fontSize = '14px';
+      errDiv.style.whiteSpace = 'pre-wrap';
+      errDiv.style.boxShadow = '0 -4px 10px rgba(0,0,0,0.3)';
+      errDiv.innerText = 'JS Error:\n' + e.message + '\nFile: ' + e.filename + '\nLine: ' + e.lineno + ':' + e.colno + '\nStack: ' + (e.error ? e.error.stack : 'N/A');
+      document.body.appendChild(errDiv);
+    });
+  </script>
+</head>
+<body>
+<main class="main-content">
+  <div class="device-container">
+    <div class="device-screen">
+      <div class="toast-notice" id="toast-notice">
+        <span class="toast-message">Registrado com sucesso</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <header class="status-bar" id="status-bar">
+        <span id="status-time">09:41</span>
+        <div class="status-icons"><div class="status-dot"></div></div>
+      </header>
+      <div class="app-screen-container">
+        <!-- SCREEN 1: SPLASH -->
+        <section class="screen active" data-screen="1" style="background-image:url('assets/splash_screen.png');background-size:cover;background-position:center;background-repeat:no-repeat;justify-content:center;align-items:center;text-align:center;padding:32px;color:#fff;gap:0;overflow:hidden;position:relative;">
+          <div style="width:100%; display:flex; justify-content:center; overflow:visible; margin-bottom:24px; margin-top:-380px;">
+            <img src="assets/logo_habbi.png" alt="Habbi" style="width:460px; min-width:460px; max-width:none; height:auto; flex-shrink:0; display:block; margin-left:-15px;">
+          </div>
+          
+          <!-- Frase e progresso posicionados de forma absoluta na base -->
+          <div style="position:absolute; bottom:80px; left:0; width:100%; display:flex; flex-direction:column; align-items:center; text-align:center; z-index:10; padding:0 24px;">
+            <span style="color:rgba(255,255,255,0.9);font-size:16px;font-weight:600;display:block;margin-bottom:24px;">Um hábito de cada vez.</span>
+            <div style="width:110px;height:6px;background:rgba(255,255,255,0.3);border-radius:3px;overflow:hidden;">
+              <div style="height:100%;background:#fff;border-radius:3px;animation:load 1.8s ease-in-out infinite;"></div>
+            </div>
+          </div>
+          <style>@keyframes load{0%{width:0}100%{width:100%}}</style>
+        </section>
+
+        <!-- SCREEN 2: BOAS-VINDAS -->
+        <section class="screen welcome-layout" data-screen="2" style="background-image:url('assets/boas_vindas.png');background-size:cover;background-position:center;background-repeat:no-repeat;">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex:1;padding:60px 28px 8px;">
+            <h1 style="color:var(--text-primary);font-weight:600;font-size:42px;margin-bottom:6px;margin-top:0;">Olá!</h1>
+            <p style="color:var(--text-secondary);font-size:18px;font-weight:600;margin:0;">Que bom te ver por aqui!</p>
+          </div>
+          <div class="welcome-hill" style="align-items:stretch; width:100%;">
+            <button class="btn" id="btn-welcome-login" style="background:#fff;color:var(--text-primary);font-weight:500;width:100%;">Entrar</button>
+            <button class="btn" id="btn-welcome-signup" style="background:#fff;color:var(--text-primary);font-weight:500;width:100%;">Criar conta</button>
+          </div>
+        </section>
+        <!-- SCREEN 3: ONBOARDING 1 -->
+        <section class="screen" data-screen="3" style="background-image:url('assets/onboarding_entenda_habitos.png');background-size:cover;background-position:center;background-repeat:no-repeat;justify-content:space-between;padding:32px 24px 28px;">
+          <div>
+            <div class="onboarding-top"><span class="caption">1 de 3</span></div>
+            <h1 style="margin-top:12px;margin-bottom:6px;line-height:1.15;">Entenda seus<br>hábitos</h1>
+            <p class="caption" style="font-size:18px;">Conheça seus padrões.</p>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;padding-bottom:12px;z-index:10;">
+            <div class="onboarding-progress"><div class="progress-dot active"></div><div class="progress-dot"></div><div class="progress-dot"></div></div>
+            <button class="btn btn-primary" id="btn-onboarding-1-next" style="width:130px;height:50px;">Próximo</button>
+          </div>
+        </section>
+
+        <!-- SCREEN 4: ONBOARDING 2 -->
+        <section class="screen" data-screen="4" style="background-image:url('assets/onboarding_identifique_gatilhos.png');background-size:cover;background-position:center;background-repeat:no-repeat;justify-content:space-between;padding:32px 24px 28px;">
+          <div>
+            <div class="onboarding-top"><span class="caption">2 de 3</span></div>
+            <h1 style="margin-top:12px;margin-bottom:6px;line-height:1.15;">Identifique<br>gatilhos</h1>
+            <p class="caption" style="font-size:18px;">Descubra o que te leva aos vícios.</p>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;padding-bottom:12px;z-index:10;">
+            <div class="onboarding-progress"><div class="progress-dot"></div><div class="progress-dot active"></div><div class="progress-dot"></div></div>
+            <button class="btn btn-primary" id="btn-onboarding-2-next" style="width:130px;height:50px;">Próximo</button>
+          </div>
+        </section>
+
+        <!-- SCREEN 5: ONBOARDING 3 -->
+        <section class="screen" data-screen="5" style="background-image:url('assets/onboarding_transforme_comportamentos.png');background-size:cover;background-position:center;background-repeat:no-repeat;justify-content:space-between;padding:32px 24px 28px;">
+          <div>
+            <div class="onboarding-top"><span class="caption">3 de 3</span></div>
+            <h1 style="margin-top:12px;margin-bottom:6px;line-height:1.15;">Transforme<br>comportamentos</h1>
+            <p class="caption" style="font-size:18px;">Pequenas escolhas diárias geram grandes mudanças.</p>
+          </div>
+          <div style="flex:1;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;padding-bottom:12px;z-index:10;">
+            <div class="onboarding-progress"><div class="progress-dot"></div><div class="progress-dot"></div><div class="progress-dot active"></div></div>
+            <button class="btn btn-primary" id="btn-onboarding-3-next" style="width:130px;height:50px;">Começar</button>
+          </div>
+        </section>
+        <!-- SCREEN 6: JORNADA -->
+        <section class="screen" data-screen="6">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="handleJourneyBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2 style="font-size:22px; line-height:1.2;">Escolha sua jornada</h2>
+          </div>
+          <p class="caption mb-24" style="margin-top:-8px;">Comece por onde quiser transformar.</p>
+          <div class="chips-container flex-col" id="journey-chips-list" style="gap:12px;margin-bottom:24px;">
+            <div class="chip selected" data-journey="Tabagismo" style="padding:18px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;">
+              <span style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M3 16h14a2 2 0 0 1 0 4"/><path d="M18 8c0-3-2-5-5-5s-5 2-5 5"/></svg>Tabagismo</span>
+              <span class="pill-tag green" style="background-color:transparent;color:#ffffff;font-weight:600;">Disponível</span>
+            </div>
+            <div class="chip locked" style="padding:18px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;"><span style="font-weight:600;font-size:16px;">Vape</span><span class="pill-tag">Em breve</span></div>
+            <div class="chip locked" style="padding:18px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;"><span style="font-weight:600;font-size:16px;">Álcool</span><span class="pill-tag">Em breve</span></div>
+            <div class="chip locked" style="padding:18px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;"><span style="font-weight:600;font-size:16px;">Apostas</span><span class="pill-tag">Em breve</span></div>
+            <div class="chip locked" style="padding:18px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;"><span style="font-weight:600;font-size:16px;">Redes Sociais</span><span class="pill-tag">Em breve</span></div>
+            <div class="chip locked" style="padding:18px;display:flex;justify-content:space-between;align-items:center;border-radius:16px;"><span style="font-weight:600;font-size:16px;">Procrastinação</span><span class="pill-tag">Em breve</span></div>
+          </div>
+          <div class="grow"></div>
+          <button class="btn btn-primary" id="btn-journey-submit">Continuar</button>
+        </section>
+
+        <!-- SCREEN 7: CONFIG 1 -->
+        <section class="screen" data-screen="7">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(6)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2 style="font-size:20px; line-height:1.2;">Configuração</h2>
+          </div>
+          <h1 class="mb-16" style="font-size:24px; margin-top:8px;">Quantos cigarros você fuma por dia?</h1>
+          <div class="slider-container mb-24">
+            <div class="slider-val-box" id="cigarettes-per-day-val" style="font-size:38px;font-weight:600;">12</div>
+            <span class="caption">cigarros</span>
+            <input type="range" min="1" max="40" value="12" class="custom-range" id="cigarettes-slider">
+          </div>
+          <div class="divider"></div>
+          <h2 class="mb-12">Há quantos anos você fuma?</h2>
+          <div class="chips-container" id="years-smoking-chips" style="margin-bottom:16px;">
+            <div class="chip selected" data-years="Menos de 1">Menos de 1</div>
+            <div class="chip" data-years="1 - 5 anos">1 - 5 anos</div>
+            <div class="chip" data-years="5 - 10 anos">5 - 10 anos</div>
+            <div class="chip" data-years="10+ anos">10+ anos</div>
+          </div>
+          <div class="divider"></div>
+          <h2 class="mb-12">Preço médio do maço/carteira (R$)</h2>
+          <div class="form-group" style="margin-bottom:0;">
+            <input type="number" id="cigarettes-pack-price" class="form-input" min="1" max="100" step="0.01" value="10.00" style="font-size: 16px; font-weight: 600; text-align: center;">
+            <span class="caption" style="display:block; text-align:center; margin-top:4px; color:var(--text-muted);">Usado para calcular a sua economia diária.</span>
+          </div>
+          <div class="grow"></div>
+          <button class="btn btn-primary" id="btn-config-1-submit">Continuar</button>
+        </section>
+        <!-- SCREEN 8: MOTIVACOES -->
+        <section class="screen" data-screen="8">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(7)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2 style="font-size:20px; line-height:1.2;">Configuração</h2>
+          </div>
+          <h1 class="mb-8" style="font-size:24px; margin-top:8px;">O que te motiva a mudar?</h1>
+          <p class="caption mb-24">Escolha quantas quiser.</p>
+          <div id="motivations-chips-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;">
+            <div class="chip selected text-center" data-val="Saude" style="padding:22px 10px;border-radius:16px;">
+              <div style="display:flex;justify-content:center;margin-bottom:10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+              <span>Saúde</span>
+            </div>
+            <div class="chip text-center" data-val="Economia" style="padding:22px 10px;border-radius:16px;">
+              <div style="display:flex;justify-content:center;margin-bottom:10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <span>Economia</span>
+            </div>
+            <div class="chip text-center" data-val="Familia" style="padding:22px 10px;border-radius:16px;">
+              <div style="display:flex;justify-content:center;margin-bottom:10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--blue-dark)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+              <span>Família</span>
+            </div>
+            <div class="chip text-center" data-val="Exercicios" style="padding:22px 10px;border-radius:16px;">
+              <div style="display:flex;justify-content:center;margin-bottom:10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M12 7v8"/><path d="M10 15l2 4 2-4"/><path d="M9 11l-3 2"/><path d="M15 11l3 2"/></svg></div>
+              <span>Exercícios</span>
+            </div>
+            <div class="chip text-center" data-val="Qualidade" style="padding:22px 10px;border-radius:16px;">
+              <div style="display:flex;justify-content:center;margin-bottom:10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--yellow-dark)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <span>Qualidade de vida</span>
+            </div>
+            <div class="chip text-center" data-val="Outro" style="padding:22px 10px;border-radius:16px;">
+              <div style="display:flex;justify-content:center;margin-bottom:10px;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></div>
+              <span>Outro</span>
+            </div>
+          </div>
+          <div class="grow"></div>
+          <button class="btn btn-primary" id="btn-motivations-submit">Continuar</button>
+        </section>
+
+        <!-- SCREEN 9: GATILHOS -->
+        <section class="screen" data-screen="9">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(8)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2 style="font-size:20px; line-height:1.2;">Configuração</h2>
+          </div>
+          <h1 class="mb-8" style="font-size:24px; margin-top:8px;">O que te faz querer fumar?</h1>
+          <p class="caption mb-24">Escolha quantas quiser.</p>
+          <div id="triggers-chips-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;">
+            <div class="chip selected" data-val="Estresse">Estresse</div>
+            <div class="chip" data-val="Ansiedade">Ansiedade</div>
+            <div class="chip" data-val="Trabalho">Trabalho</div>
+            <div class="chip" data-val="Cafe">Café</div>
+            <div class="chip" data-val="Apos refeicoes">Após refeições</div>
+            <div class="chip" data-val="Socializacao">Socialização</div>
+            <div class="chip" data-val="Tedio">Tédio</div>
+            <div class="chip" data-val="Bebida alcoolica">Bebida alcoólica</div>
+            <div class="chip" data-val="Outro">Outro</div>
+          </div>
+          <div class="grow"></div>
+          <button class="btn btn-primary" id="btn-triggers-submit">Continuar</button>
+        </section>
+        <!-- SCREEN 10: HOME -->
+        <section class="screen" data-screen="10" style="padding:0;">
+          <div class="home-header" style="display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; padding: 28px 24px 12px 24px !important; width:100%;">
+            <div>
+              <span class="caption" style="color:var(--text-secondary);font-weight:600;">Bom dia,</span>
+              <h2 style="margin-bottom:0;font-size:28px;font-weight:600;">Alice!</h2>
+              <span class="caption" style="color:var(--text-muted);display:block;margin-top:2px;">Foque em você hoje.</span>
+            </div>
+            <div style="cursor:pointer; display:flex; align-items:center; gap:6px; background-color:var(--primary-light); border:1.5px solid var(--primary-dark); padding: 8px 12px; border-radius: 20px;" onclick="goToScreen(29)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span class="top-savings-value-text" style="font-size:14px; font-weight:700; color:var(--primary-dark);">R$ 0,00</span>
+            </div>
+          </div>
+          <div class="home-body">
+            <div class="home-card-meta">
+              <div>
+                <span class="caption" style="color:rgba(255,255,255,0.9);font-weight:600;display:block;margin-bottom:6px;">Meta do dia</span>
+                <h3 id="home-meta-cigs" style="color:#fff;font-size:28px;margin-bottom:4px;">11</h3>
+                <span class="caption" style="color:rgba(255,255,255,0.85);font-weight:600;">meta / <strong id="home-meta-registered" style="color:#fff;">8</strong> registrados</span>
+              </div>
+              <div style="position:relative;width:72px;height:72px;">
+                <svg width="72" height="72" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="3"/>
+                  <circle id="home-progress-circle" cx="18" cy="18" r="16" fill="none" stroke="#fff" stroke-width="3.2" stroke-dasharray="100 100" stroke-dashoffset="28"/>
+                </svg>
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;" id="home-meta-pct">72%</div>
+              </div>
+            </div>
+            <div class="home-card-sos" id="btn-home-sos">
+              <div>
+                <h3 style="margin-bottom:2px;color:#fff;">SOS</h3>
+                <span class="caption" style="color:rgba(255,255,255,0.9);font-weight:600;">Estou com vontade</span>
+              </div>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="home-card-insight" onclick="goToScreen(18)" style="cursor:pointer;">
+              <div>
+                <span class="caption" style="color:var(--purple-dark);font-weight:600;display:block;margin-bottom:4px;text-transform:uppercase;font-size:11px;letter-spacing:0.05em;">Insight do dia</span>
+                <p style="margin-bottom:0;">Você costuma fumar mais entre 18h e 20h.</p>
+              </div>
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--purple-dark)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="home-section">
+              <div class="home-section-title">Esta semana</div>
+              <div class="card" style="padding:16px;margin-bottom:0;">
+                <div class="calendar-widget-row">
+                  <div class="calendar-day"><span class="calendar-day-label">S</span><div class="calendar-day-circle success" style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+                  <div class="calendar-day"><span class="calendar-day-label">T</span><div class="calendar-day-circle success" style="display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+                  <div class="calendar-day"><span class="calendar-day-label">Q</span><div class="calendar-day-circle success" style="display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+                  <div class="calendar-day"><span class="calendar-day-label">Q</span><div class="calendar-day-circle success" style="display:flex;align-items:center;justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div></div>
+                  <div class="calendar-day"><span class="calendar-day-label">S</span><div class="calendar-day-circle" style="background:var(--yellow-light);border-color:var(--yellow-dark);color:var(--yellow-dark);font-size:11px;font-weight:600;">!</div></div>
+                  <div class="calendar-day"><span class="calendar-day-label">S</span><div class="calendar-day-circle" style="background:var(--yellow-light);border-color:var(--yellow-dark);color:var(--yellow-dark);font-size:11px;font-weight:600;">!</div></div>
+                  <div class="calendar-day"><span class="calendar-day-label">D</span><div class="calendar-day-circle"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="grow"></div>
+            <button class="btn btn-primary" onclick="goToScreen(11)" style="margin-top:16px;">Registrar agora</button>
+          </div>
+        </section>
+        <!-- SCREEN 11: REGISTRO RÁPIDO -->
+        <section class="screen" data-screen="11">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:28px;">
+            <h2 style="margin-bottom:0;">Como está agora?</h2>
+            <div style="cursor:pointer;padding:4px;" onclick="goToScreen(10)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          </div>
+          <div class="quick-register-grid">
+            <button class="btn-quick-choice no-smoke" id="btn-quick-no-smoke"><img src="assets/icone_nao_fumei.png" alt="Não fumei"><span>Não fumei</span></button>
+            <button class="btn-quick-choice urge" id="btn-quick-urge"><img src="assets/icone_vontade.png" alt="Tive vontade"><span>Tive vontade</span></button>
+            <button class="btn-quick-choice smoke" id="btn-quick-smoke"><img src="assets/icone_cigarro.png" alt="Fumei"><span>Fumei</span></button>
+            <button class="btn-quick-choice mood" onclick="goToScreen(25)"><img src="assets/icone_sentimentos.png" alt="Como estou"><span>Como estou</span></button>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 12: SOS FORM -->
+        <section class="screen" data-screen="12">
+          <div class="detail-header">
+            <div class="btn-back" onclick="goToScreen(10)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Vamos te ajudar!</h2>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:20px;overflow-y:auto;flex:1;">
+            <div>
+              <label class="caption" style="display:block;margin-bottom:8px;font-weight:600;">Onde você está?</label>
+              <div class="chips-container" id="sos-context-chips" style="gap:8px;margin-bottom:0;">
+                <div class="chip selected" data-val="Casa">Casa</div>
+                <div class="chip" data-val="Trabalho">Trabalho</div>
+                <div class="chip" data-val="Rua">Rua</div>
+                <div class="chip" data-val="Transporte">Transporte</div>
+              </div>
+            </div>
+            <div>
+              <label class="caption" style="display:block;margin-bottom:8px;font-weight:600;">Intensidade da vontade</label>
+              <div class="intensity-selector" id="sos-intensity-btns">
+                <div class="intensity-dot" data-val="1">1</div><div class="intensity-dot" data-val="2">2</div>
+                <div class="intensity-dot" data-val="3">3</div><div class="intensity-dot" data-val="4">4</div>
+                <div class="intensity-dot" data-val="5">5</div><div class="intensity-dot" data-val="6">6</div>
+                <div class="intensity-dot selected" data-val="7">7</div><div class="intensity-dot" data-val="8">8</div>
+                <div class="intensity-dot" data-val="9">9</div><div class="intensity-dot" data-val="10">10</div>
+              </div>
+            </div>
+            <div>
+              <label class="caption" style="display:block;margin-bottom:8px;font-weight:600;">Quanto tempo você tem?</label>
+              <div class="chips-container" id="sos-time-chips" style="gap:8px;margin-bottom:0;">
+                <div class="chip" data-val="30s">30s</div>
+                <div class="chip" data-val="1 min">1 min</div>
+                <div class="chip selected" data-val="3 min">3 min</div>
+                <div class="chip" data-val="5 min">5 min</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px;"><button class="btn btn-sos" id="btn-sos-submit" style="height:56px;font-size:16px;">Ajudar agora</button></div>
+        </section>
+
+        <!-- SCREEN 13: INTERVENÇÃO -->
+        <section class="screen" data-screen="13">
+          <h2 id="intervention-execution-title" style="text-align:center;margin-top:8px;margin-bottom:4px;">Respiração 4-6</h2>
+          <p class="caption" style="text-align:center;margin-bottom:20px;">Siga o ritmo.</p>
+          <div id="intervention-interactive-container" class="grow" style="display:flex;flex-direction:column;justify-content:center;">
+            <div class="breathing-animation-container">
+              <div class="breathing-circle-outer" id="breathing-circle-outer">
+                <div class="breathing-circle-middle" id="breathing-circle-middle">
+                  <div class="breathing-circle-inner">
+                    <span class="breathing-circle-label" id="breathing-label">Inspire<br>4s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;margin-top:16px;">
+            <button class="btn btn-primary" id="btn-intervention-finish">Concluir</button>
+            <button class="btn btn-secondary" onclick="goToScreen(10)">Pausar</button>
+          </div>
+        </section>
+        <!-- SCREEN 14: FERRAMENTAS -->
+        <section class="screen" data-screen="14">
+          <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:16px;">
+            <div>
+              <h1 style="margin:0;">Ferramentas</h1>
+              <p class="caption" style="margin:0;">Escolha uma categoria.</p>
+            </div>
+            <div style="cursor:pointer; display:flex; align-items:center; gap:6px; background-color:var(--primary-light); border:1.5px solid var(--primary-dark); padding: 6px 10px; border-radius: 16px;" onclick="goToScreen(29)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span class="top-savings-value-text" style="font-size:12px; font-weight:700; color:var(--primary-dark);">R$ 0,00</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="tool-category-card resp" onclick="goToScreen(13)">
+              <div style="display:flex;align-items:center;gap:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V2"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Respiração</span></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="tool-category-card mini" onclick="goToScreen(15)">
+              <div style="display:flex;align-items:center;gap:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg><span>Minijogos</span></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="tool-category-card mov" style="opacity:0.65;cursor:not-allowed;">
+              <div style="display:flex;align-items:center;gap:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M12 7v8M10 15l2 4 2-4"/></svg><span>Movimento (Em breve)</span></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="tool-category-card refl" style="opacity:0.65;cursor:not-allowed;">
+              <div style="display:flex;align-items:center;gap:12px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Reflexão (Em breve)</span></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 15: MINIJOGOS -->
+        <section class="screen" data-screen="15">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="handleMinijogosBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Minijogos</h2>
+          </div>
+          <div id="minijogos-menu-list" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="game-card-row" id="btn-game-memory">
+              <div style="display:flex;align-items:center;gap:16px;"><div class="game-icon-square teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="3" width="7" height="7" rx="1"/><rect x="15" y="3" width="7" height="7" rx="1"/><rect x="2" y="14" width="7" height="7" rx="1"/><rect x="15" y="14" width="7" height="7" rx="1"/></svg></div><div><div style="font-weight:600;font-size:15px;">Memória Rápida</div><div class="caption">Treine sua memória</div></div></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="game-card-row" id="btn-game-sequence">
+              <div style="display:flex;align-items:center;gap:16px;"><div class="game-icon-square green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l2-2v9M3 17h6"/><path d="M10 9a2.5 2.5 0 0 1 4.5 1.5c0 1.8-1.5 3-3 4.5L10 17h5"/><path d="M17 8h4.5l-2.5 3.5a2 2 0 0 1 2 3c0 1.5-1.2 2.5-3 2.5a2.5 2.5 0 0 1-2.5-1.5"/></svg></div><div><div style="font-weight:600;font-size:15px;">Sequência Numérica</div><div class="caption">Desafie seu cérebro</div></div></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="game-card-row" id="btn-game-math">
+              <div style="display:flex;align-items:center;gap:16px;"><div class="game-icon-square purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="7" x2="11" y2="7" /><line x1="8" y1="4" x2="8" y2="10" /><line x1="14" y1="7" x2="20" y2="7" /><line x1="5" y1="14" x2="11" y2="20" /><line x1="11" y1="14" x2="5" y2="20" /><line x1="14" y1="15" x2="20" y2="15" /><line x1="14" y1="19" x2="20" y2="19" /></svg></div><div><div style="font-weight:600;font-size:15px;">Matemática Básica</div><div class="caption">Cálculos matemáticos infinitos</div></div></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+            <div class="game-card-row" id="btn-game-reflex">
+              <div style="display:flex;align-items:center;gap:16px;"><div class="game-icon-square yellow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3" /><path d="M7.5 9.5a6 6 0 0 1 9 0" stroke-width="1.5" /><path d="M12 12V6.5a1.5 1.5 0 0 1 3 0v6.5" /><path d="M15 13a1.5 1.5 0 0 1 3 0v1.5a4.5 4.5 0 0 1-9 0v-2.5a1.5 1.5 0 0 1 3 0V13" /></svg></div><div><div style="font-weight:600;font-size:15px;">Jogo do Tap</div><div class="caption">Toque nos alvos o mais rápido que puder</div></div></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+          <div id="game-execution-panel" style="display:none;flex-direction:column;flex:1;">
+            <p class="caption mb-16" id="game-instructions">Instruções do jogo</p>
+            <div id="game-board-container" class="grow" style="display:flex;flex-direction:column;justify-content:center;"></div>
+            <button class="btn btn-secondary" id="btn-quit-game" style="margin-top:12px;">Sair do jogo</button>
+          </div>
+          <div class="grow"></div>
+        </section>
+        <!-- SCREEN 16: CALENDÁRIO -->
+        <section class="screen" data-screen="16">
+          <div class="calendar-month-header" style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:16px;">
+              <span style="font-weight:700; font-size:20px;">Maio 2024</span>
+              <div style="display:flex;gap:12px;font-size:14px;color:var(--text-secondary);cursor:pointer;"><span>&lt;</span><span>&gt;</span></div>
+            </div>
+            <div style="cursor:pointer; display:flex; align-items:center; gap:6px; background-color:var(--primary-light); border:1.5px solid var(--primary-dark); padding: 6px 10px; border-radius: 16px;" onclick="goToScreen(29)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span class="top-savings-value-text" style="font-size:12px; font-weight:700; color:var(--primary-dark);">R$ 0,00</span>
+            </div>
+          </div>
+          <div class="card" style="padding:16px;margin-bottom:16px;">
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:11px;font-weight:600;margin-bottom:12px;color:var(--text-secondary);"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+            <div class="calendar-month-grid" id="calendar-month-grid"></div>
+          </div>
+          <div class="card" style="padding:18px;margin-bottom:0;">
+            <div class="home-section-title" style="margin-bottom:8px;">Resumo do Mês</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;">
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:16px;height:16px;border-radius:50%;background:var(--primary-light);border:1px solid var(--primary-dark);"></div><span>15 dias sem fumar</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:16px;height:16px;border-radius:50%;background:var(--coral-light);border:1px solid var(--coral);"></div><span>3 recaídas</span></div>
+              <div style="display:flex;align-items:center;gap:10px;"><div style="width:16px;height:16px;border-radius:50%;background:var(--yellow-light);border:1px solid var(--yellow-dark);"></div><span>8 vontades registradas</span></div>
+            </div>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 17: ESTATÍSTICAS -->
+        <section class="screen" data-screen="17">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(21)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <div><h2 style="margin-bottom:2px;">Seu progresso</h2><span class="caption">Tudo o que você conquistou até aqui.</span></div>
+          </div>
+          <div class="stats-grid">
+            <div class="stats-card"><div class="stats-icon-badge green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><span class="stats-number" id="stats-clean-days">15</span><span class="caption">Dias sem fumar</span></div>
+            <div class="stats-card"><div class="stats-icon-badge orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><span class="stats-number" id="stats-cigs-avoided">120</span><span class="caption">Cigarros evitados</span></div>
+            <div class="stats-card"><div class="stats-icon-badge teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="stats-number" id="stats-total-saved">R$ 480</span><span class="caption">Economizado</span></div>
+            <div class="stats-card"><div class="stats-icon-badge purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="stats-number">8</span><span class="caption">Vontades superadas</span></div>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 18: INSIGHTS -->
+        <section class="screen" data-screen="18">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(10)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <div><h2 style="margin-bottom:2px;">Insights</h2><span class="caption">Descubra seus padrões</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="insight-card-row"><div class="insight-icon-circle purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div style="font-weight:600;font-size:15px;color:var(--text-primary);">Você fuma mais após refeições.</div></div></div>
+            <div class="insight-card-row"><div class="insight-icon-circle yellow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div style="font-weight:600;font-size:15px;color:var(--text-primary);">Horário de maior risco: entre 18h e 20h.</div></div></div>
+            <div class="insight-card-row"><div class="insight-icon-circle blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><div style="font-weight:600;font-size:15px;color:var(--text-primary);">Ansiedade presente em 52% dos registros.</div></div></div>
+            <div class="insight-card-row"><div class="insight-icon-circle green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M12 7v8M10 15l2 4 2-4"/></svg></div><div><div style="font-weight:600;font-size:15px;color:var(--text-primary);">Você supera mais vontades quando faz caminhadas.</div></div></div>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 19: HISTÓRICO -->
+        <section class="screen" data-screen="19">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(21)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <div><h2 style="margin-bottom:2px;">Histórico</h2><span class="caption">Últimos registros</span></div>
+          </div>
+          <div class="history-timeline" id="history-timeline-container" style="max-height:480px;overflow-y:auto;padding-right:4px;"></div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 20: CONQUISTAS -->
+        <section class="screen" data-screen="20">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(21)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <div><h2 style="margin-bottom:2px;">Conquistas</h2><span class="caption">Continue assim!</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="conquista-card"><div class="conquista-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--yellow-dark)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div style="font-weight:600;font-size:16px;color:var(--text-primary);">Primeira semana</div><div class="caption">7 dias sem fumar</div></div></div>
+            <div class="conquista-card"><div class="conquista-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--blue-dark)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div style="font-weight:600;font-size:16px;color:var(--text-primary);">10 vontades superadas</div><div class="caption">Você é forte!</div></div></div>
+            <div class="conquista-card"><div class="conquista-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div style="font-weight:600;font-size:16px;color:var(--text-primary);">100 cigarros evitados</div><div class="caption">Ótimo trabalho!</div></div></div>
+            <div class="conquista-card"><div class="conquista-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--orange-dark)" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><div style="font-weight:600;font-size:16px;color:var(--text-primary);">7 dias seguidos</div><div class="caption">Foco no objetivo!</div></div></div>
+          </div>
+          <div class="grow"></div>
+        </section>
+        <!-- SCREEN 21: PERFIL -->
+        <section class="screen" data-screen="21">
+          <div class="flex-row justify-between mb-16" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <h2 style="margin:0;">Perfil</h2>
+            <div style="cursor:pointer; display:flex; align-items:center; gap:6px; background-color:var(--primary-light); border:1.5px solid var(--primary-dark); padding: 6px 10px; border-radius: 16px;" onclick="goToScreen(29)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span class="top-savings-value-text" style="font-size:12px; font-weight:700; color:var(--primary-dark);">R$ 0,00</span>
+            </div>
+          </div>
+          <!-- PROFILE HEADER CENTRALIZED -->
+          <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:20px; padding:24px; background:linear-gradient(135deg, var(--card-bg) 0%, var(--bg-color-alt) 100%); border-radius:var(--border-radius-lg); border:1px solid var(--border-color); position:relative; box-shadow:0 4px 12px rgba(0,0,0,0.03);">
+            <div style="position:relative; width:140px; height:140px; margin-bottom:14px; cursor:pointer;" onclick="goToScreen(26)">
+              <div class="avatar-circle-wrapper" style="width:140px; height:140px; border:3px solid var(--card-bg); box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+                <img id="profile-avatar-img" src="assets/avatar_verde.png" alt="Avatar">
+              </div>
+              <div style="position:absolute; bottom:4px; right:4px; width:36px; height:36px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,0.2); border:2px solid var(--card-bg);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"/></svg>
+              </div>
+            </div>
+            <h3 style="color:var(--text-primary); font-size:24px; font-weight:600; margin-bottom:4px;">Alice</h3>
+            <span class="caption" style="color:var(--text-secondary); font-size:13px;">Desde 12/05/2024</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="menu-list-item" onclick="goToScreen(17)"><span class="label">Meu progresso</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" onclick="goToScreen(19)"><span class="label">Meu histórico</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" onclick="goToScreen(6)"><span class="label">Minhas jornadas</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" onclick="goToScreen(20)"><span class="label">Conquistas</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" onclick="goToScreen(22)"><span class="label">Configurações</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 22: CONFIGURAÇÕES -->
+        <section class="screen" data-screen="22">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(21)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Configurações</h2>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="menu-list-item" onclick="goToScreen(28)" style="cursor:pointer;"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Minha Conta</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notificações</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Lembretes</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" id="settings-theme" style="cursor:pointer;"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Tema</span><div style="display:flex;align-items:center;gap:8px;"><span class="caption" id="theme-status-label" style="font-weight:600;">Claro</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+            <div class="menu-list-item"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Backup e dados</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Privacidade</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Ajuda e suporte</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" onclick="goToScreen(27)" style="cursor:pointer;"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Sobre o Habbi</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+            <div class="menu-list-item" id="settings-logout" style="cursor:pointer;margin-top:20px;border-color:var(--coral);color:var(--coral);"><span style="display:flex;align-items:center;gap:10px;" class="label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 23: LOGIN -->
+        <section class="screen" data-screen="23">
+          <div class="detail-header mb-24">
+            <div class="btn-back" onclick="goToScreen(2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Entrar</h2>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:16px;">
+            <div class="form-group">
+              <label class="form-label" for="login-email">E-mail</label>
+              <input type="email" id="login-email" class="form-input" placeholder="seuemail@exemplo.com">
+            </div>
+            
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label" for="login-password">Senha</label>
+              <input type="password" id="login-password" class="form-input" placeholder="Sua senha">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; width:100%;">
+            <label style="display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text-secondary); cursor:pointer; font-weight:500;">
+              <input type="checkbox" id="login-remember" style="accent-color:var(--primary); width:18px; height:18px; border-radius:4px; cursor:pointer;">
+              Lembrar de mim
+            </label>
+            <a href="#" onclick="alert('Link de recuperação de senha enviado para o seu e-mail!'); return false;" style="font-size:14px; color:var(--primary); text-decoration:none; font-weight:600;">Esqueceu a senha?</a>
+          </div>
+          
+          <button class="btn btn-primary" id="btn-login-submit" style="margin-top:0;">Entrar</button>
+
+          <div style="text-align:center; margin-top:20px; margin-bottom:16px; color:var(--text-secondary); font-size:14px; font-weight:500;">
+            ou entrar com
+          </div>
+
+          <div style="display:flex; gap:12px; justify-content:center; margin-bottom:24px;">
+            <button onclick="goToScreen(10)" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px; flex:1; height:48px; border-radius:var(--border-radius-md); font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-family:var(--font-family);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>
+              Google
+            </button>
+            <button onclick="goToScreen(10)" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px; flex:1; height:48px; border-radius:var(--border-radius-md); font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-family:var(--font-family);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.2.67-2.92 1.49-.6.69-1.12 1.83-.98 2.94 1.12.09 2.25-.56 2.91-1.37z"/></svg>
+              Apple
+            </button>
+          </div>
+
+          <div style="text-align:center; color:var(--text-secondary); font-size:14px; font-weight:500; margin-bottom:12px;">
+            Não tem uma conta? <a href="#" onclick="goToScreen(24); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Cadastre-se</a>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 24: REGISTER -->
+        <section class="screen" data-screen="24">
+          <div class="detail-header mb-24">
+            <div class="btn-back" onclick="goToScreen(2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Criar conta</h2>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:16px;">
+            <div class="form-group">
+              <label class="form-label" for="register-name">Nome</label>
+              <input type="text" id="register-name" class="form-input" placeholder="Seu nome">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="register-email">E-mail</label>
+              <input type="email" id="register-email" class="form-input" placeholder="seuemail@exemplo.com">
+            </div>
+            
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label" for="register-password">Senha</label>
+              <input type="password" id="register-password" class="form-input" placeholder="Crie uma senha">
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:24px; width:100%;">
+            <input type="checkbox" id="register-terms" style="accent-color:var(--primary); width:18px; height:18px; border-radius:4px; cursor:pointer; margin-top:2px;">
+            <label for="register-terms" style="font-size:13px; color:var(--text-secondary); cursor:pointer; font-weight:500; line-height:1.4;">
+              Eu concordo com os <a href="#" onclick="alert('Termos de Uso'); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Termos de Uso</a> e <a href="#" onclick="alert('Políticas de Privacidade'); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Políticas de Privacidade</a>.
+            </label>
+          </div>
+          
+          <button class="btn btn-primary" id="btn-register-submit" style="margin-top:0;">Criar conta</button>
+
+          <div style="text-align:center; margin-top:20px; margin-bottom:16px; color:var(--text-secondary); font-size:14px; font-weight:500;">
+            ou cadastrar-se com
+          </div>
+
+          <div style="display:flex; gap:12px; justify-content:center; margin-bottom:24px;">
+            <button onclick="goToScreen(3)" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px; flex:1; height:48px; border-radius:var(--border-radius-md); font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-family:var(--font-family);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>
+              Google
+            </button>
+            <button onclick="goToScreen(3)" class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px; flex:1; height:48px; border-radius:var(--border-radius-md); font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--border-color); background:var(--card-bg); color:var(--text-primary); font-family:var(--font-family);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.2.67-2.92 1.49-.6.69-1.12 1.83-.98 2.94 1.12.09 2.25-.56 2.91-1.37z"/></svg>
+              Apple
+            </button>
+          </div>
+
+          <div style="text-align:center; color:var(--text-secondary); font-size:14px; font-weight:500; margin-bottom:12px;">
+            Já tem uma conta? <a href="#" onclick="goToScreen(23); return false;" style="color:var(--primary); text-decoration:none; font-weight:600;">Faça login</a>
+          </div>
+          <div class="grow"></div>
+        </section>
+
+        <!-- SCREEN 25: REGISTRO DE SENTIMENTOS -->
+        <section class="screen" data-screen="25">
+          <div class="detail-header mb-16">
+            <div class="btn-back" onclick="goToScreen(11)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Como você está?</h2>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; gap:18px; flex:1; overflow-y:auto; padding-right:2px;">
+            <div>
+              <span class="caption" style="display:block; margin-bottom:10px; font-weight:600; color:var(--text-primary);">Selecione seu humor hoje:</span>
+              <div class="mood-selector-grid">
+                <div class="mood-card" data-mood="Feliz">
+                  <div class="mood-emoji-svg">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </div>
+                  <span>Feliz</span>
+                </div>
+                <div class="mood-card" data-mood="Calmo">
+                  <div class="mood-emoji-svg">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M8 15h8"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </div>
+                  <span>Calmo</span>
+                </div>
+                <div class="mood-card" data-mood="Ansioso">
+                  <div class="mood-emoji-svg">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </div>
+                  <span>Ansioso</span>
+                </div>
+                <div class="mood-card" data-mood="Triste">
+                  <div class="mood-emoji-svg">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M16 17s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                  </div>
+                  <span>Triste</span>
+                </div>
+                <div class="mood-card" data-mood="Irritado">
+                  <div class="mood-emoji-svg">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M10 15h4"/><line x1="8" y1="9" x2="10" y2="11"/><line x1="16" y1="9" x2="14" y2="11"/></svg>
+                  </div>
+                  <span>Irritado</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="caption" style="display:block; margin-bottom:8px; font-weight:600; color:var(--text-primary);">O que está influenciando seu humor?</span>
+              <div class="chips-container" id="mood-influence-chips" style="gap:8px; margin-bottom:0;">
+                <div class="chip" data-val="Sono">💤 Sono</div>
+                <div class="chip" data-val="Exercício">🏃 Exercício</div>
+                <div class="chip" data-val="Trabalho">💼 Trabalho</div>
+                <div class="chip" data-val="Relações">🤝 Relações</div>
+                <div class="chip" data-val="Alimentação">🥗 Alimentação</div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="mood-notes" style="font-size:14px;">O que aconteceu? (opcional)</label>
+              <textarea id="mood-notes" class="form-input" style="height:90px; padding:12px; resize:none; font-size:14px;" placeholder="Escreva um breve comentário sobre o seu dia..."></textarea>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" id="btn-mood-submit" style="margin-top:12px; height:56px; font-size:16px;">Salvar Registro</button>
+        </section>
+        <!-- SCREEN 26: ESCOLHA SEU AVATAR -->
+        <section class="screen" data-screen="26">
+          <div class="detail-header mb-24">
+            <div class="btn-back" onclick="goToScreen(21)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Escolha seu Avatar</h2>
+          </div>
+          <p class="caption mb-24" style="font-size:15px; color:var(--text-secondary); text-align:center;">Selecione um gatinho para o seu perfil:</p>
+          
+          <div class="avatar-selector-grid">
+            <div class="avatar-option-card" data-color="amarelo">
+              <div class="avatar-circle-wrapper" style="width:130px; height:130px; border:2.5px solid transparent; transition:border-color 0.2s;">
+                <img src="assets/avatar_amarelo.png" alt="Amarelo">
+              </div>
+            </div>
+            <div class="avatar-option-card" data-color="azul">
+              <div class="avatar-circle-wrapper" style="width:130px; height:130px; border:2.5px solid transparent; transition:border-color 0.2s;">
+                <img src="assets/avatar_azul.png" alt="Azul">
+              </div>
+            </div>
+            <div class="avatar-option-card" data-color="laranja">
+              <div class="avatar-circle-wrapper" style="width:130px; height:130px; border:2.5px solid transparent; transition:border-color 0.2s;">
+                <img src="assets/avatar_laranja.png" alt="Laranja">
+              </div>
+            </div>
+            <div class="avatar-option-card" data-color="verde">
+              <div class="avatar-circle-wrapper" style="width:130px; height:130px; border:2.5px solid transparent; transition:border-color 0.2s;">
+                <img src="assets/avatar_verde.png" alt="Verde">
+              </div>
+            </div>
+            <div class="avatar-option-card" data-color="rosa">
+              <div class="avatar-circle-wrapper" style="width:130px; height:130px; border:2.5px solid transparent; transition:border-color 0.2s;">
+                <img src="assets/avatar_rosa.png" alt="Rosa">
+              </div>
+            </div>
+            <div class="avatar-option-card" data-color="vermelho">
+              <div class="avatar-circle-wrapper" style="width:130px; height:130px; border:2.5px solid transparent; transition:border-color 0.2s;">
+                <img src="assets/avatar_vermelho.png" alt="Vermelho">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 27: SOBRE O HABBI -->
+        <section class="screen" data-screen="27" style="background-color: var(--primary); color: #ffffff;">
+          <div class="detail-header" style="margin-bottom: 8px !important;">
+            <div class="btn-back" onclick="goToScreen(22)" style="background-color: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2 style="color: #ffffff; margin-bottom: 0;">Sobre o Habbi</h2>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; align-items:center; padding:0 8px; flex:1; overflow-y:auto; width:100%;">
+            <div style="text-align:center; margin-bottom: 4px; margin-top: -55px;">
+              <img src="assets/logo_habbi.png" alt="Habbi" style="width:360px; height:auto; margin: -65px auto -90px auto !important; display:block;">
+              <div style="font-size:14px; font-weight:600; color:rgba(255,255,255,0.85);">Versão 1.2.0</div>
+            </div>
+            
+            <div class="card" style="padding: 24px 20px; width: 100%; margin-bottom: 24px; line-height: 1.6; border-radius: 20px; background-color: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05); color: #ffffff;">
+              <p style="font-size: 13.5px; color: #ffffff; margin: 0 0 14px 0; text-align: justify; font-weight: 500;">
+                O <strong>Habbi</strong> é um projeto acadêmico desenvolvido no Laboratório de Interfaces do curso de Desenho Industrial da Universidade Federal de Santa Maria (UFSM). A ideia surgiu do interesse em criar uma solução digital que fosse além do simples acompanhamento de metas, oferecendo uma experiência prática, intuitiva e acolhedora para quem deseja mudar seus hábitos.
+              </p>
+              <p style="font-size: 13.5px; color: #ffffff; margin: 0; text-align: justify; font-weight: 500;">
+                O primeiro módulo é dedicado ao tabagismo, mas toda a estrutura do aplicativo foi pensada para evoluir e, no futuro, apoiar pessoas na transformação de diferentes hábitos e vícios.
+              </p>
+            </div>
+            
+            <div style="text-align:center; padding:12px; font-size:12px; color:rgba(255,255,255,0.8); margin-top:auto; margin-bottom:8px;">
+              Feito com carinho para apoiar você em cada passo.
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 28: MINHA CONTA -->
+        <section class="screen" data-screen="28">
+          <div class="detail-header mb-24">
+            <div class="btn-back" onclick="goToScreen(22)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+            <h2>Minha Conta</h2>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:24px; flex:1; padding:0 8px; width:100%;">
+            <div class="form-group">
+              <label class="form-label" for="edit-account-name">Nome</label>
+              <input type="text" id="edit-account-name" class="form-input" placeholder="Seu nome">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="edit-account-email">E-mail</label>
+              <input type="email" id="edit-account-email" class="form-input" placeholder="seuemail@exemplo.com">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="edit-account-password">Nova Senha (opcional)</label>
+              <input type="password" id="edit-account-password" class="form-input" placeholder="Digite para alterar sua senha">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-account-meta">Meta Diária (cigarros/dia)</label>
+              <input type="number" id="edit-account-meta" class="form-input" min="1" placeholder="Ex: 11">
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="edit-account-pack-price">Preço do Maço (R$)</label>
+              <input type="number" id="edit-account-pack-price" class="form-input" min="1" max="100" step="0.01" placeholder="Ex: 10.00">
+            </div>
+            
+            <div class="grow"></div>
+            
+            <button class="btn btn-primary" id="btn-save-account-changes" style="height:54px; font-size:16px; margin-top:20px;">Salvar Alterações</button>
+          </div>
+          </section>
+
+          <!-- SCREEN 29: ECONOMIA -->
+          <section class="screen" data-screen="29" style="padding: 20px 16px;">
+            <div class="detail-header mb-16">
+              <h2 style="margin: 0; font-size: 24px; font-weight: 700; color: var(--text-primary);">Sua Economia</h2>
+              <span class="caption" style="color: var(--text-muted);">Veja o valor acumulado ao evitar o cigarro.</span>
+            </div>
+
+            <!-- Poupado Card -->
+            <div class="card" style="padding: 24px 16px; text-align: center; margin-bottom: 16px; background: linear-gradient(135deg, var(--primary-light), rgba(108, 203, 79, 0.15)); border: 1.5px solid var(--primary-dark);">
+              <span class="caption" style="color: var(--primary-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Total Economizado</span>
+              <h1 id="savings-total-value" style="font-size: 40px; font-weight: 800; color: var(--primary-dark); margin: 8px 0 12px 0; letter-spacing: -1px;">R$ 0,00</h1>
+              
+              <!-- Comparison Box -->
+              <div style="background-color: var(--card-bg); border-radius: 12px; padding: 14px 12px; border: 1px solid var(--border-color); margin-top: 10px;">
+                <p id="savings-comparison-text" style="font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); margin: 0; font-weight: 500;">
+                  Calculando economia...
+                </p>
+              </div>
+            </div>
+
+            <!-- Histórico Title -->
+            <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <h3 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--text-primary);">Histórico de Poupança</h3>
+              <span class="caption" style="color: var(--text-muted);">Últimos ganhos</span>
+            </div>
+
+            <!-- Savings Timeline -->
+            <div id="savings-history-container" style="display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; padding-right: 4px;">
+              <!-- Rendered dynamically inside app.js -->
+            </div>
+          </section>
+
+        </div><!-- app-screen-container -->
+
+      <!-- BOTTOM NAV -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <a href="#" class="nav-item active" id="nav-home"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Início</a>
+        <a href="#" class="nav-item" id="nav-calendar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendário</a>
+        <a href="#" class="nav-item" id="nav-sos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>SOS</a>
+        <a href="#" class="nav-item" id="nav-tools"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01M17 12h.01M7 12h.01"/></svg>Ferramentas</a>
+        <a href="#" class="nav-item" id="nav-profile"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</a>
+      </nav>
+
+      <!-- META EXCEEDED MODAL -->
+      <div id="meta-exceeded-modal" class="custom-modal" style="display:none;">
+        <div class="modal-content">
+          <h3>Meta Excedida</h3>
+          <p>Você registrou o cigarro nº <strong id="modal-logged-cigs">12</strong>. Sua meta de hoje era de <strong id="modal-meta-cigs">11</strong>.</p>
+          <p class="caption" style="margin-top:4px; font-size:12px;">Como esta não é uma recaída, o que deseja fazer com a meta de amanhã?</p>
+          <div style="display:flex; flex-direction:column; gap:10px; width:100%; margin-top:16px;">
+            <button class="btn btn-secondary" id="btn-keep-meta" style="height:48px; font-size:13px; font-weight:600; padding:0 12px; line-height:1.2;">Manter em <span id="modal-keep-val">11</span></button>
+            <button class="btn btn-primary" id="btn-reduce-meta" style="height:48px; font-size:13px; font-weight:600; padding:0 12px; line-height:1.2;">Reduzir para <span id="modal-reduce-val">10</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- device-screen -->
+  </div><!-- device-container -->
+</main>
+<script src="app.js"></script>
+</body>
+</html>
